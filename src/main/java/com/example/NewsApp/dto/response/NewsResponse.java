@@ -1,4 +1,4 @@
-package com.example.NewsApp.dto;
+package com.example.NewsApp.dto.response;
 
 import com.example.NewsApp.models.Article;
 import lombok.AllArgsConstructor;
