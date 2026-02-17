@@ -1,50 +1,37 @@
-📰 Spring Boot News API
-📌 Overview
+# 📰 NewsApp – External API Integration with Spring Boot
 
-This is a simple Spring Boot backend application that consumes an external News API and exposes a REST endpoint to fetch country-specific news.
+NewsApp is a Spring Boot backend application that:
 
-The project was built to understand:
-External API integration in Spring Boot
-HTTP request/response handling
-DTO mapping
-Clean layered architecture
-Swagger API documentation
+- Fetches news using an external News API
+- Integrates with a separate E-commerce service
+- Demonstrates service-to-service communication using RestTemplate
+- Implements global exception handling with custom error response format
 
-🛠 Tech Stack
-Java 17+
-Spring Boot
-Maven
-RestTemplate
+---
 
-Springdoc OpenAPI (Swagger)
+## 🚀 Features
 
-🏗 Project Structure
-com.example.NewsApp
-│
-├── configuration
-│   └── AppConfig
-│
-├── controller
-│   └── NewsController
-│
-├── service
-│   └── NewsService
-│
-├── dto
-│   └── NewsResponse
-│
-├── models
-│   └── Article
-│
-└── NewsAppApplication
+### 1️⃣ News API Integration
+- Fetch top headlines by country
+- Uses `RestTemplate.getForEntity()`
+- Maps JSON response to `NewsResponse`
 
+### 2️⃣ E-commerce Service Integration
+- Calls external E-commerce API using `RestTemplate.exchange()`
+- Sends `CustomerRequest` as POST body
+- Receives `CustomerResponse`
+- Handles service unavailability properly
 
-Architecture pattern:
-Controller → Service → External API
+### 3️⃣ Global Exception Handling
+- `@RestControllerAdvice`
+- Custom exceptions:
+  - `ResourceNotFoundException`
+  - `ExternalServiceUnavailableException`
+- Standardized error response format:
 
-🚀 Features
-Fetch news by country code
-External API integration using RestTemplate
-JSON response handling
-Swagger UI documentation
-Clean REST endpoint design
+```json
+{
+  "message": "Error message",
+  "status": 503,
+  "timestamp": "2026-02-18T02:00:00"
+}
