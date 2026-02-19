@@ -16,6 +16,21 @@ public class NewsController {
 
     private final NewsService newsService;
 
+    @GetMapping("/home")
+    public String getHomepage(){
+        return "welcome to home";
+    }
+
+    @GetMapping("/admin")
+    public String getAdminPage(){
+        return "welcome to Admin page";
+    }
+
+    @GetMapping("/student")
+    public String getStudentPage(){
+        return "welcome to Student";
+    }
+
     @GetMapping("/top-headline")
     public ResponseEntity<NewsResponse> getNewsByCategory(@RequestParam (value = "country" , required = false , defaultValue = "in") String countyCode){
         ResponseEntity<NewsResponse> response = newsService.getNewsByCategory(countyCode);

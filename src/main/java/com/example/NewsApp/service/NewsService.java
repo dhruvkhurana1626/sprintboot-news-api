@@ -4,6 +4,7 @@ import com.example.NewsApp.dto.request.CustomerRequest;
 import com.example.NewsApp.dto.response.CustomerResponse;
 import com.example.NewsApp.dto.response.NewsResponse;
 import com.example.NewsApp.exception.ExternalServiceUnavailableException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
@@ -13,10 +14,11 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
 @Service
+@RequiredArgsConstructor
 public class NewsService {
 
     @Autowired
-    private RestTemplate restTemplate;
+    private final RestTemplate restTemplate;
 
     private final String BASE_URL = "https://newsapi.org/v2/";
     private final String KEY = "da39d5ec3ade4913b76be7b08ebb41e6";
