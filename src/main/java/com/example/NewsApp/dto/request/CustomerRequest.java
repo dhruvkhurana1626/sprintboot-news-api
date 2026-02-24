@@ -11,10 +11,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class CustomerRequest {
+    private String username;
+    private String password;
     private String name;
     private int age;
-    private String email;
-    private Gender gender;
-    private String phonenumber;
 }
 

@@ -37,9 +37,4 @@ public class NewsController {
         return new ResponseEntity(response, HttpStatus.OK);
     }
 
-    @PostMapping
-    public ResponseEntity addCustomer(@RequestBody CustomerRequest customerRequest){
-        CustomerResponse response = newsService.addCustomer(customerRequest);
-        return new ResponseEntity(response,HttpStatus.OK);
-    }
 }

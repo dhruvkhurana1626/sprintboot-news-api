@@ -9,9 +9,7 @@ import java.util.Date;
 @Builder
 
 public class CustomerResponse {
+    private Integer id;
     private String name;
-    private String email;
-    private String phonenumber;
-    private Date date;
 }
 
